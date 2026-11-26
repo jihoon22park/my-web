@@ -1,0 +1,22 @@
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><%= company.name %></p>
+        <p class="footer-text"><%= company.address %></p>
+        <p class="footer-text">Tel. <%= company.phone %></p>
+      </div>
+      <div class="footer-links">
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/projects">PROJECTS</a>
+        <a href="/reviews">REVIEWS</a>
+        <a href="/contact">CONTACT</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <%= new Date().getFullYear() %> <%= company.name %>. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

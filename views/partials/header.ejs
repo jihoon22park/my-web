@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> | <%= company.name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">ATELIER LUMIERE</span>
+        <span class="brand-name"><%= company.name %></span>
+      </a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="/" class="<%= activeMenu === 'home' ? 'active' : '' %>">HOME</a>
+        <a href="/about" class="<%= activeMenu === 'about' ? 'active' : '' %>">ABOUT</a>
+        <a href="/projects" class="<%= activeMenu === 'projects' ? 'active' : '' %>">PROJECTS</a>
+        <a href="/reviews" class="<%= activeMenu === 'reviews' ? 'active' : '' %>">REVIEWS</a>
+        <a href="/contact" class="<%= activeMenu === 'contact' ? 'active' : '' %>">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+  <main>

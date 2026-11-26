@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-media">
+    <img src="/images/hero.jpg" alt="<%= company.name %> 대표 인테리어 공간">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="container hero-content">
+    <p class="eyebrow">BESPOKE INTERIOR ARCHITECTURE</p>
+    <h1><%= company.name %></h1>
+    <p class="hero-desc"><%= company.description %></p>
+    <div class="hero-actions">
+      <a href="/projects" class="btn btn-primary">시공 사례 보기</a>
+      <a href="/contact" class="btn btn-outline-light">상담 문의하기</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h2>대표 시공 사례</h2>
+      </div>
+      <a href="/projects" class="text-link">전체 사례 보기 &rarr;</a>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <% projects.forEach((project) => { %>
+        <article class="card project-card">
+          <a href="/projects/<%= project.id %>" class="card-image-wrap">
+            <img src="<%= project.image %>" alt="<%= project.title %>">
+            <span class="badge"><%= project.category %></span>
+          </a>
+          <div class="card-body">
+            <h3><a href="/projects/<%= project.id %>"><%= project.title %></a></h3>
+            <p class="card-desc"><%= project.description %></p>
+            <div class="rating-row">
+              <span class="stars"><%= formatStars(project.avg_rating) %></span>
+              <span class="rating-score">
+                <% if (project.avg_rating) { %>
+                  <%= project.avg_rating %> / 5.0 (<%= project.review_count %>건)
+                <% } else { %>
+                  리뷰 없음
+                <% } %>
+              </span>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">CLIENT STORIES</p>
+        <h2>고객 리뷰</h2>
+      </div>
+      <a href="/reviews" class="text-link">전체 리뷰 및 작성 &rarr;</a>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <% reviews.forEach((review) => { %>
+        <article class="card review-card">
+          <div class="review-top">
+            <span class="stars"><%= formatStars(review.rating) %></span>
+            <span class="rating-pill"><%= review.rating %>.0</span>
+          </div>
+          <p class="review-content">"<%= review.content %>"</p>
+          <div class="review-meta">
+            <strong><%= review.name %> 고객님</strong>
+            <span><%= review.project_title %></span>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

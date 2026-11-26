@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1>시공 사례</h1>
+    <p class="banner-sub">주거, 상업, 사무 공간을 아우르는 프리미엄 인테리어 프로젝트를 확인해 보세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid card-grid-2">
+      <% projects.forEach((project) => { %>
+        <article class="card project-card">
+          <a href="/projects/<%= project.id %>" class="card-image-wrap">
+            <img src="<%= project.image %>" alt="<%= project.title %>">
+            <span class="badge"><%= project.category %></span>
+          </a>
+          <div class="card-body">
+            <h3><a href="/projects/<%= project.id %>"><%= project.title %></a></h3>
+            <p class="card-desc"><%= project.description %></p>
+            <div class="card-footer-row">
+              <div class="rating-row">
+                <span class="stars"><%= formatStars(project.avg_rating) %></span>
+                <span class="rating-score">
+                  <% if (project.avg_rating) { %>
+                    <%= project.avg_rating %> / 5.0 (<%= project.review_count %>건)
+                  <% } else { %>
+                    등록된 리뷰 없음
+                  <% } %>
+                </span>
+              </div>
+              <a href="/projects/<%= project.id %>" class="btn btn-secondary">상세 보기</a>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

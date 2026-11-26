@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">CLIENT REVIEWS</p>
+    <h1>고객 리뷰</h1>
+    <p class="banner-sub">시공 사례별 평균 별점과 고객님들의 생생한 후기를 확인하고 직접 리뷰를 남겨보세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">AVERAGE RATINGS</p>
+        <h2>시공 사례별 평균 별점</h2>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-4">
+      <% projectSummaries.forEach((item) => { %>
+        <article class="card summary-card">
+          <span class="badge badge-inline"><%= item.category %></span>
+          <h3><a href="/projects/<%= item.id %>"><%= item.title %></a></h3>
+          <div class="rating-row">
+            <span class="stars"><%= formatStars(item.avg_rating) %></span>
+          </div>
+          <p class="rating-score">
+            <% if (item.avg_rating) { %>
+              평균 <strong><%= item.avg_rating %></strong> / 5.0 (<%= item.review_count %>건)
+            <% } else { %>
+              리뷰 없음 (0건)
+            <% } %>
+          </p>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container reviews-split">
+    <div class="form-panel">
+      <p class="eyebrow">WRITE A REVIEW</p>
+      <h2>리뷰 작성</h2>
+
+      <% if (errorMessage) { %>
+        <div class="alert alert-error"><%= errorMessage %></div>
+      <% } %>
+
+      <form action="/reviews" method="POST" class="site-form">
+        <div class="form-group">
+          <label for="project_id">시공 사례 선택</label>
+          <select id="project_id" name="project_id" required>
+            <option value="">시공 사례를 선택하세요</option>
+            <% projectSummaries.forEach((item) => { %>
+              <option value="<%= item.id %>">[<%= item.category %>] <%= item.title %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="name">고객 이름</label>
+          <input type="text" id="name" name="name" maxlength="50" placeholder="성함을 입력해 주세요" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">별점 선택 (1~5점)</label>
+          <select id="rating" name="rating" required>
+            <option value="5">★★★★★ (5점 - 매우 만족)</option>
+            <option value="4">★★★★☆ (4점 - 만족)</option>
+            <option value="3">★★★☆☆ (3점 - 보통)</option>
+            <option value="2">★★☆☆☆ (2점 - 아쉬움)</option>
+            <option value="1">★☆☆☆☆ (1점 - 불만족)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="content">리뷰 내용</label>
+          <textarea id="content" name="content" rows="4" placeholder="시공 경험과 만족도를 자유롭게 작성해 주세요" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">리뷰 등록하기</button>
+      </form>
+    </div>
+
+    <div class="review-list-panel">
+      <p class="eyebrow">ALL REVIEWS</p>
+      <h2>작성된 리뷰 목록 (<%= reviews.length %>건)</h2>
+
+      <div class="review-stack">
+        <% reviews.forEach((review) => { %>
+          <article class="card review-card">
+            <div class="review-top">
+              <div>
+                <span class="badge badge-inline"><%= review.project_category %></span>
+                <strong class="review-project"><%= review.project_title %></strong>
+              </div>
+              <span class="stars"><%= formatStars(review.rating) %> (<%= review.rating %>점)</span>
+            </div>
+            <p class="review-content">"<%= review.content %>"</p>
+            <div class="review-meta">
+              <strong><%= review.name %> 고객님</strong>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
